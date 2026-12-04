@@ -6,6 +6,7 @@
 
 [![Скачать .torrent](https://img.shields.io/badge/Скачать_.torrent-Готовой_папкой_•_58.94_ГБ-2ea043?style=for-the-badge&logo=bittorrent)](https://github.com/IlkaPi/NieR-Automata-Ultimate-ModPack/releases/latest/download/NieR_Automata_Ultimate_ModPack_2026.torrent)
 [![Зеркало Archive.org](https://img.shields.io/badge/Зеркало_ZIP-Archive.org_(58.94_ГБ)-4285F4?style=for-the-badge&logo=internetarchive)](https://archive.org/details/nie-r-automata-ultimate-mod-pack-2026)
+[![Дополнение DLSS 5](https://img.shields.io/badge/Дополнение_DLSS_5-5_пресетов_+_новый_ReShade_(241_МБ)-76B900?style=for-the-badge&logo=nvidia)](https://github.com/IlkaPi/NieR-Automata-Ultimate-ModPack/releases/latest/download/NieR_Automata_DLSS5_Addon.zip)
 [![Диагностика вылетов](https://img.shields.io/badge/Диагностика_вылетов-Diagnose__Crash.bat_(1_клик)-e53935?style=for-the-badge&logo=windows-terminal)](https://github.com/IlkaPi/NieR-Automata-Ultimate-ModPack/releases/latest/download/Diagnose_Crash.bat)
 [![Исходный код установщика](https://img.shields.io/badge/Код_установщика-PowerShell_(Open_Source)-5391FE?style=for-the-badge&logo=powershell)](scripts_preview/)
 
@@ -32,6 +33,20 @@ magnet:?xt=urn:btih:0f5449d15e0b0d702dd1feba1807a167348ee7e5&dn=NieR_Automata_Ul
 
 > [!TIP]
 > **Интеллектуальная установка в 0 ГБ лишнего места:** поместите папку `NieR_Automata_Ultimate_ModPack` **на тот же NTFS-диск**, где установлена *NieR:Automata* в Steam (если скачивали `.zip`-архивом — распакуйте его на этот диск, после чего сам `.zip` можно сразу удалить). Установщик `Install_NieR_Mods.bat` автоматически свяжет 54 ГБ текстур и видеороликов через **жёсткие ссылки NTFS** за несколько секунд — без дублирования места на диске!
+
+### Дополнительное обновление: DLSS 5 + новый ReShade (по желанию, для карт NVIDIA RTX)
+
+* **Скачать дополнение (241 МБ):** [**NieR_Automata_DLSS5_Addon.zip**](https://github.com/IlkaPi/NieR-Automata-Ultimate-ModPack/releases/latest/download/NieR_Automata_DLSS5_Addon.zip)
+* Добавляет **DLSS 5** с **5 пресетами** (1 по умолчанию и 4 установленных пресета в меню `Home`), а также новый **ReShade (`Lilium_HDR`)**, который сохраняет оригинальный стиль цветов игры, просто улучшая картинку.
+* **Установка:** скачайте архив поверх сборки (также работает и на чистой игре из Steam), распакуйте в любое место и запустите **`Install_DLSS5.bat`** — установщик сам найдёт игру и всё подключит. Для переключения режимов или отката в папке игры появится **`Toggle_DLSS5.bat`**.
+
+| Клавиша | Действие |
+| :---: | :--- |
+| **`F6`** | Включить / выключить **DLSS 5** |
+| **`F8`** | Новый ReShade (**`Lilium_HDR`** — оригинальные цвета игры) |
+| **`F3`** | Старый ReShade из сборки (**`NieR Fantasy`** — авторский цветкор) |
+| **`Insert`** | Выключить / включить эффекты ReShade |
+| **`Home`** | Меню ReShade и выбор из **5 пресетов DLSS 5** |
 
 ---
 

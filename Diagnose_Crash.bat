@@ -493,14 +493,14 @@ function Run-FullForensicScan {
     Write-Both "[3/7] Криптографическая сверка всех .dll модов (SHA-256), проверка карантина и конфликтов..." Yellow
 
     $ModBinaries = @(
-        @{ File="dxgi.dll";            Size=10617344; Sha="8649378041639807d769972776f77c458ec73d80296ae6786007a046d993f73c"; DisKey="";                Required=$true;  Label="Special K / FAR v23.6.9.1 (ядро)" },
+        @{ File="dxgi.dll";            Size=10617344; Sha="8649378041639807d769972776f77c458ec73d80296ae6786007a046d993f73c"; AltSize=10617344; AltSha="f0ac291bd48631e3ed94c9c69e5ce24646cf5f14c7205b607d55abc1339f6704"; DisKey="";                Required=$true;  Label="Special K / FAR v23.6.9.1 (ядро)" },
         @{ File="wax.dll";             Size=5020672;  Sha="ed4433830091fcebdc3312deec89808494df1f15ad4aa6f5485ae9b6d1973145"; DisKey="";                Required=$true;  Label="WAX Limit Break v0.3.0 (пул памяти и гардероб)" },
         @{ File="dinput8.dll";         Size=1134592;  Sha="86949b8b935865b4882d3cb23b98e8d70f0ab9120802fc9573c386e8f9195726"; DisKey="";                Required=$true;  Label="NAIOM Input Fix (клавиатура/мышь)" },
         @{ File="AutomataHighFPS.dll"; Size=583680;   Sha="5de8163740749192b0f405521e56f5c12873d4cfd99b52aecc7bf111ae75cf95"; DisKey="Automata_HighFPS";Required=$false; Label="AutomataHighFPS v0.2.0 (#11)" },
         @{ File="xinput1_4.dll";       Size=343040;   Sha="93d02d6abdd4cb964ab044c4f4c73460d4ee970e3ca6456e9fe19c7dac1d6d02"; DisKey="Automata_LodMod"; Required=$false; Label="Automata LodMod v0.77.4 (#12)" },
         @{ File="d3d11.dll";           Size=452608;   Sha="80b503283ffd1ed59df70853f16aee7070c88f6a4c793b120b5302c880b7cc6d"; DisKey="DLAA_826";        Required=$false; Label="NIER_DLAA Proxy (#13)" },
         @{ File="nvngx_dlss.dll";      Size=58956912; Sha="3975567b8943c53acce397f2b72380092f84f162d00b0d2c7d08a1025c563983"; DisKey="DLAA_826";        Required=$false; Label="NVIDIA DLSS 4 / DLAA SDK (#13)" },
-        @{ File="ReShade64.dll";       Size=3800288;  Sha="3bf46fafce509b4aba82cbe904d8453d468804669482ee72da0f6e0873a06ece"; DisKey="ReShade_Engine";  Required=$false; Label="ReShade 5.8.0 (#8)" }
+        @{ File="ReShade64.dll";       Size=3800288;  Sha="3bf46fafce509b4aba82cbe904d8453d468804669482ee72da0f6e0873a06ece"; AltSize=5592064;  AltSha="0cee63f9c9f13f3ac909c5b4903f4dbb4b719a7ab3b4f13b0deaf83c814b94f7"; DisKey="ReShade_Engine";  Required=$false; Label="ReShade 5.8.0 / 6.8.0 (#8)" }
     )
 
     $MissingDlls = @()
@@ -513,7 +513,7 @@ function Run-FullForensicScan {
         if (Test-Path $actP) {
             $sz  = (Get-Item $actP).Length
             $sha = Get-QuickSha256 $actP
-            if ($sz -eq $mb.Size -and $sha -eq $mb.Sha) {
+            if (($sz -eq $mb.Size -and $sha -eq $mb.Sha) -or ($mb.AltSha -and $sz -eq $mb.AltSize -and $sha -eq $mb.AltSha)) {
                 Write-Both "  [OK] $($mb.File) — активен, контрольная сумма SHA-256 верна" Green
                 if ($mb.File -eq "d3d11.dll") { $DlaaActive = $true }
                 if ($mb.File -eq "ReShade64.dll") { $ReshadeActive = $true }
@@ -871,7 +871,7 @@ function Run-FullForensicScan {
         $hfpsTxt = if ((Test-Path $HfpsLogP) -and ((Get-Item $HfpsLogP).LastWriteTime -ge $SessionCutoff)) { Get-Content $HfpsLogP -TotalCount 60 -ErrorAction SilentlyContinue | Out-String } else { "" }
         $dlaaTxt = if ((Test-Path $DlaaLogP) -and ((Get-Item $DlaaLogP).LastWriteTime -ge $SessionCutoff)) { Get-Content $DlaaLogP -TotalCount 80 -ErrorAction SilentlyContinue | Out-String } else { "" }
         $lodTxt  = if ((Test-Path $LodLogP)  -and ((Get-Item $LodLogP).LastWriteTime  -ge $SessionCutoff)) { Get-Content $LodLogP  -TotalCount 80 -ErrorAction SilentlyContinue | Out-String } else { "" }
-        $reshTxt = if ((Test-Path $ReshLogP) -and ((Get-Item $ReshLogP).LastWriteTime -ge $SessionCutoff)) { Get-Content $ReshLogP -TotalCount 80 -ErrorAction SilentlyContinue | Out-String } else { "" }
+        $reshTxt = if ((Test-Path $ReshLogP) -and ((Get-Item $ReshLogP).LastWriteTime -ge $SessionCutoff)) { Get-Content $ReshLogP -TotalCount 200 -ErrorAction SilentlyContinue | Out-String } else { "" }
 
         # Этап A: Старт Special K (dxgi.dll)
         if ($dxgiTxt -match 'dxgi\.log created') {
@@ -942,10 +942,10 @@ function Run-FullForensicScan {
             Write-Both "    [ШАГ 4: ПРОЙДЕН] Модуль LodMod (дальность прорисовки и 155 роликов 2K 60FPS) загружен" Green
         }
 
-        # Этап E: ReShade 5.8 + SwapChain
+        # Этап E: ReShade + SwapChain
         if ($ReshadeActive) {
             if ($reshTxt -match 'CreateSwapChainForHwnd') {
-                Write-Both "    [ШАГ 5: ПРОЙДЕН] Шейдерный движок ReShade 5.8 успешно создал графическое окно игры" Green
+                Write-Both "    [ШАГ 5: ПРОЙДЕН] Шейдерный движок ReShade успешно создал графическое окно игры" Green
             } elseif ($reshTxt -match 'Initializing crosire') {
                 Write-Both "    [ШАГ 5: ОБОРВАН] ReShade начал ставить хуки, но игра УПАЛА до вывода картинки на экран!" Red
                 Add-Finding "CRITICAL" "Этап 5 (Сбой на инициализации хуков ReShade64.dll)" `
