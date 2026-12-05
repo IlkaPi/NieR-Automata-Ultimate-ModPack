@@ -19,7 +19,7 @@
 * **Облачное зеркало — Archive.org (`.zip`-архив):** [**Страница раздачи**](https://archive.org/details/nie-r-automata-ultimate-mod-pack-2026) | [**Прямая ссылка**](https://archive.org/download/nie-r-automata-ultimate-mod-pack-2026/NieR_Automata_Ultimate_ModPack_2026.zip) *(в браузере один поток с зарубежных серверов Archive.org может идти медленно и оборваться на 59 ГБ — прямую ссылку надёжнее качать менеджером загрузок с докачкой, например Free Download Manager)*
 
 <details>
-<summary><b>Magnet-ссылка и контрольные суммы (MD5 / SHA-256 / InfoHash)</b></summary>
+<summary><b>Magnet-ссылка и контрольные суммы</b></summary>
 
 * **MD5 (`.zip`):** `13706eabbeca8fd16d8173db1322f0ab`
 * **SHA-256 (`.zip`):** `ac8f0f04ff21a125833b06f5d142497ada1a56712e296b21f555673a47b3681d`
@@ -44,7 +44,7 @@ magnet:?xt=urn:btih:0f5449d15e0b0d702dd1feba1807a167348ee7e5&dn=NieR_Automata_Ul
 | :---: | :--- |
 | **`F6`** | Включить / выключить **DLSS 5** |
 | **`F8`** | Новый ReShade (**`Lilium_HDR`** — оригинальные цвета игры) |
-| **`F3`** | Старый ReShade из сборки (**`NieR Fantasy`** — авторский цветкор) |
+| **`F3`** | Старый ReShade из сборки (**`NieR Fantasy`**) |
 | **`Insert`** | Выключить / включить эффекты ReShade |
 | **`Home`** | Меню ReShade и выбор из **5 пресетов DLSS 5** |
 
@@ -122,7 +122,7 @@ magnet:?xt=urn:btih:0f5449d15e0b0d702dd1feba1807a167348ee7e5&dn=NieR_Automata_Ul
 | **10** | **ВКЛ** | **Отключение перезарядки скиллов Пода (`#651`)** | Убирает кулдаун программ Пода (для возврата стандартного баланса отключается цифрой `10`). |
 | **11** | **ВКЛ** | **AutomataHighFPS v0.2.0 (Быстрые загрузки + 60/120+ FPS)** | Ускоряет загрузки и синхронизирует физику ткани. По умолчанию выставлен эталон `60 FPS` без микродрожи юбок (`TargetFPS` меняется в `AutomataHighFPS.ini`). |
 | **12** | **ВКЛ** | **Automata LodMod v0.77.4 + Fix `#675`** | Убирает подгрузку упрощённых моделей вблизи камеры (*LOD pop-in*), включает 4K-тени и *HD Ambient Occlusion*. |
-| **13** | **ВКЛ** | **NVIDIA DLAA 1.1 / DLSS 4 Transformer (`#826`)** | Нейросетевое сглаживание на базе трансформер-модели DLSS 4 — полностью убирает лесенки и мерцание тонких объектов. |
+| **13** | **ВКЛ** | **NVIDIA DLSS 4.5 (`#826`)** | Нейросетевое сглаживание в полном разрешении экрана — полностью убирает лесенки и мерцание тонких объектов. |
 | **14** | **ВКЛ** | **Pods 4K Remastered (`#30`)** | 4K-текстуры корпусов и механизмов Подов 042 и 153. |
 | **15** | **ВКЛ** | **Открытый мир без невидимых стен (Free Roam `#322`)** | Снимает невидимые барьеры на крышах, скалах и границах локаций. |
 | **16** | **ВКЛ** | **Контрастные маркеры сундуков + 4K RU UI** | Выделяет закрытые сундуки красными иконками на карте с полным сохранением 4K русского интерфейса. |
@@ -130,7 +130,7 @@ magnet:?xt=urn:btih:0f5449d15e0b0d702dd1feba1807a167348ee7e5&dn=NieR_Automata_Ul
 | **18** | **ВКЛ** | **Сюжетные катсцены в 2K (1440p) 60 FPS (`#688`)** | Замена всех 150 пререндеренных роликов (в оригинале 900p / 30 FPS) на плавные 1440p / 60 FPS (`23.15 ГБ`). |
 
 > [!IMPORTANT]
-> **Требования и настройки модуля №13 (NVIDIA DLAA):** плагин работает на видеокартах **NVIDIA GeForce RTX (2000 / 3000 / 4000 / 5000)**. На системах с **AMD Radeon** или **NVIDIA GTX 10xx / 16xx** перед первым запуском откройте `Toggle_Mods.bat` и введите **`13`** для отключения DLAA. На картах RTX в настройках экрана самой игры отключите родное **«Сглаживание»** и **«FidelityFX CAS»**, оставив включённым только параметр **«Размытие в движении»** *(само размытие плагин автоматически скрывает, используя его для передачи векторов движения)*. Если игра закрывается при запуске даже на карте RTX из-за старых настроек графики — временно отключите DLAA цифрой **`13`** в `Toggle_Mods.bat`, выключите «Сглаживание» и «FidelityFX CAS» в меню игры, закройте её и включите **`13`** обратно.
+> **Требования и настройки модуля №13 (NVIDIA DLSS 4.5):** плагин работает на видеокартах **NVIDIA GeForce RTX (2000 / 3000 / 4000 / 5000)**. На системах с **AMD Radeon** или **NVIDIA GTX 10xx / 16xx** перед первым запуском откройте `Toggle_Mods.bat` и введите **`13`** для его отключения. На картах RTX в настройках экрана самой игры отключите родное **«Сглаживание»** и **«FidelityFX CAS»**, оставив включённым только параметр **«Размытие в движении»** *(само размытие плагин автоматически скрывает, используя его для передачи векторов движения)*. Если игра закрывается при запуске даже на карте RTX из-за старых настроек графики — временно отключите модуль цифрой **`13`** в `Toggle_Mods.bat`, выключите «Сглаживание» и «FidelityFX CAS» в меню игры, закройте её и включите **`13`** обратно.
 
 ---
 
@@ -141,7 +141,7 @@ magnet:?xt=urn:btih:0f5449d15e0b0d702dd1feba1807a167348ee7e5&dn=NieR_Automata_Ul
 | :---: | :--- |
 | **`Home`** | Панель постобработки **ReShade** (`NieR Fantasy`) |
 | **`Ctrl + Shift + Backspace`** | Меню **Special K / FAR** (мониторинг, окно, HDR) |
-| **`F10`** | Вкл / выкл сглаживание **NVIDIA DLAA** на лету |
+| **`F10`** | Вкл / выкл сглаживание **NVIDIA DLSS 4.5** на лету |
 | **`F9`** | Стоп-кадр игрового мира (**WAX Freeze** — фотопауза для скриншотов) |
 | **`PrintScreen`** | Сохранить скриншот в папку игры *(при игре с HDR лучше снимать через Xbox Game Bar `Win + Alt + PrtScn`)* |
 | **`-`** *(минус)* | Горячая перезагрузка настроек управления `NAIOM` без выхода из игры |
@@ -180,7 +180,7 @@ magnet:?xt=urn:btih:0f5449d15e0b0d702dd1feba1807a167348ee7e5&dn=NieR_Automata_Ul
 * **[NAIOM — NieR:Automata Input Overhaul Mod (#12)](https://www.nexusmods.com/nierautomata/mods/12)** — *Methanhydrat*
 * **[GPUnity's Texture Pack (#5)](https://www.nexusmods.com/nierautomata/mods/5)** — *GPUnity*
 * **[Automata-LodMod (#29)](https://www.nexusmods.com/nierautomata/mods/29)** (*emoose*) + **[Automata LodMod Fix v0.3 (#675)](https://www.nexusmods.com/nierautomata/mods/675)**
-* **[DLSS Anti-Aliasing / NVIDIA DLAA (#826)](https://www.nexusmods.com/nierautomata/mods/826)** — *инжектор DLAA / DLSS 4 Transformer*
+* **[DLSS Anti-Aliasing (#826)](https://www.nexusmods.com/nierautomata/mods/826)** — *сглаживание NVIDIA DLSS 4.5*
 * **[4K AI Textures RePacked (#794)](https://www.nexusmods.com/nierautomata/mods/794)** — *на базе 4K текстур от Evgeshajk*
 * **[1440p 60 FPS H.264 Story Cutscenes (#688)](https://www.nexusmods.com/nierautomata/mods/688)** — *апскейл 150 сюжетных видеороликов*
 * **[Androids & Pods 4K Remastered (#30)](https://www.nexusmods.com/nierautomata/mods/30)** — *4K ремастер базовых моделей 2B, A2, 9S и Подов*
