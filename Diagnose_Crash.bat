@@ -495,7 +495,7 @@ function Run-FullForensicScan {
     $ModBinaries = @(
         @{ File="dxgi.dll";            Size=10617344; Sha="8649378041639807d769972776f77c458ec73d80296ae6786007a046d993f73c"; AltSize=10617344; AltSha="f0ac291bd48631e3ed94c9c69e5ce24646cf5f14c7205b607d55abc1339f6704"; DisKey="";                Required=$true;  Label="Special K / FAR v23.6.9.1 (ядро)" },
         @{ File="wax.dll";             Size=5020672;  Sha="ed4433830091fcebdc3312deec89808494df1f15ad4aa6f5485ae9b6d1973145"; DisKey="";                Required=$true;  Label="WAX Limit Break v0.3.0 (пул памяти и гардероб)" },
-        @{ File="dinput8.dll";         Size=1134592;  Sha="86949b8b935865b4882d3cb23b98e8d70f0ab9120802fc9573c386e8f9195726"; DisKey="";                Required=$true;  Label="NAIOM Input Fix (клавиатура/мышь)" },
+        @{ File="dinput8.dll";         Size=1134592;  Sha="86949b8b935865b4882d3cb23b98e8d70f0ab9120802fc9573c386e8f9195726"; DisKey="NAIOM_Input";     Required=$false; Label="NAIOM Input Fix (клавиатура/мышь, #19)" },
         @{ File="AutomataHighFPS.dll"; Size=583680;   Sha="5de8163740749192b0f405521e56f5c12873d4cfd99b52aecc7bf111ae75cf95"; DisKey="Automata_HighFPS";Required=$false; Label="AutomataHighFPS v0.2.0 (#11)" },
         @{ File="xinput1_4.dll";       Size=343040;   Sha="93d02d6abdd4cb964ab044c4f4c73460d4ee970e3ca6456e9fe19c7dac1d6d02"; DisKey="Automata_LodMod"; Required=$false; Label="Automata LodMod v0.77.4 (#12)" },
         @{ File="d3d11.dll";           Size=452608;   Sha="80b503283ffd1ed59df70853f16aee7070c88f6a4c793b120b5302c880b7cc6d"; DisKey="DLAA_826";        Required=$false; Label="NIER_DLAA Proxy (#13)" },
@@ -528,6 +528,8 @@ function Run-FullForensicScan {
             }
         } elseif ($disP -and (Test-Path $disP)) {
             Write-Both "  [--] $($mb.File) — штатно выключен через Toggle_Mods.bat ($($mb.Label))" DarkGray
+        } elseif ($mb.File -eq "dinput8.dll") {
+            Write-Both "  [--] dinput8.dll — отключён пользователем (режим игры на геймпаде без NAIOM)" DarkGray
         } else {
             Write-Both "  [КРИТИЧНО] $($mb.File) БЕСЛЕДНО ОТСУТСТВУЕТ ($($mb.Label))!" Red
             $MissingDlls += $mb.File
